@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#E6E6E6] text-[#141414] font-sans antialiased;
+  }
+}
+
+.widget-container {
+  @apply bg-[#151619] text-white rounded-2xl shadow-2xl border border-white/10 overflow-hidden;
+}
+
+.data-row {
+  @apply border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer;
+}
+
+.status-label {
+  @apply font-mono text-[10px] tracking-widest uppercase text-white/40;
+}
+
+.timer-display {
+  @apply font-mono text-xs tracking-wider;
+}
+
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.is-recording {
+  animation: pulse-red 2s infinite;
+}
